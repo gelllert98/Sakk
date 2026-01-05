@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessLogic", "ChessLogic\ChessLogic.csproj", "{8296F041-80CB-46F8-A088-CCC30BDB31D1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessUI", "ChessUI\ChessUI.csproj", "{E7214D40-0762-4D6D-895C-A922C94FA2ED}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8296F041-80CB-46F8-A088-CCC30BDB31D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8296F041-80CB-46F8-A088-CCC30BDB31D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8296F041-80CB-46F8-A088-CCC30BDB31D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8296F041-80CB-46F8-A088-CCC30BDB31D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7214D40-0762-4D6D-895C-A922C94FA2ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7214D40-0762-4D6D-895C-A922C94FA2ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7214D40-0762-4D6D-895C-A922C94FA2ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7214D40-0762-4D6D-895C-A922C94FA2ED}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0E9AC4AF-0E94-495D-9582-C466C9760548}
+	EndGlobalSection
+EndGlobal
