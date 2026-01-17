@@ -33,9 +33,17 @@ namespace ChessLogic
         }
         public void MakeMove(Move move)
         {
+            // en-passant / pawn skip reset az aktuális játékosra
             Board.SetPawnSkipPosition(CurrentPlayer, null);
-            bool captureOrPawn=move.Execute(Board);
-            if (captureOrPawn) 
+
+            // lépés végrehajtása
+            bool captureOrPawn = move.Execute(Board);
+
+            // ✅ FONTOS: lépés után a következő játékos jön
+            CurrentPlayer = CurrentPlayer.Opponent();
+
+            // 50-lépés szabály + ismétlés számlálók
+            if (captureOrPawn)
             {
                 noCaptureOrPawnMoves = 0;
                 stateHistory.Clear();
@@ -44,10 +52,15 @@ namespace ChessLogic
             {
                 noCaptureOrPawnMoves++;
             }
-                CurrentPlayer = CurrentPlayer.Opponent();
+
+            // állapot-string frissítés (ismétléshez)
             UpdateStateString();
+
+            // ✅ MOST kell ellenőrizni a matt/pattot:
+            // a CurrentPlayer az, akinek lépnie kellene
             CheckForGameOver();
         }
+
         public IEnumerable<Move> AllLegalMovesFor(Player player)
         {
             IEnumerable<Move> moveCandidates = Board.PiecePositionsFor(player).SelectMany(pos =>
@@ -59,30 +72,37 @@ namespace ChessLogic
         }
         private void CheckForGameOver()
         {
+            // CurrentPlayer = aki következik (akinek most kellene lépni)
             if (!AllLegalMovesFor(CurrentPlayer).Any())
             {
                 if (Board.IsInCheck(CurrentPlayer))
                 {
-                    Result = Result.Win(CurrentPlayer.Opponent());
+                    // ✅ MATT: sakkban van ÉS nincs legális lépése
+                    Result = Result.Win(CurrentPlayer.Opponent(), EndReason.Checkmate);
                 }
                 else
                 {
+                    // ✅ PATT: nincs lépés, de nincs sakkban
                     Result = Result.Draw(EndReason.Stalemate);
                 }
+
+                return;
             }
-            else if (Board.InsufficientMaterial())
+
+            if (Board.InsufficientMaterial())
             {
-                Result=Result.Draw(EndReason.InsufficientMaterial);
+                Result = Result.Draw(EndReason.InsufficientMaterial);
             }
-            else if(FiftyMoveRule())
-                {
+            else if (FiftyMoveRule())
+            {
                 Result = Result.Draw(EndReason.FiftyMoveRule);
             }
             else if (ThreefoldRepetition())
             {
-                Result=Result.Draw(EndReason.ThreefoldRepetition);
+                Result = Result.Draw(EndReason.ThreefoldRepetition);
             }
         }
+
         public bool IsGameOver()
         {
             return Result != null;
